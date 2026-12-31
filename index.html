@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Aura</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Blaka&family=UnifrakturCook:wght@700&display=swap">
+<style>
+body{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--soft:#555;--line:#cfcfcf;--card:#efefef;--tile:#f0f0ee;--btn:#0a0a0a;--btnt:#fff;--bad:#b3121d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;line-height:1.25}h1,h2{font-family:UnifrakturCook,Blaka,Tahoma,sans-serif;font-weight:400;font-synthesis:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.w{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+#note{background:var(--btn);color:var(--btnt);text-align:center;font-size:14px;padding:8px 16px}
+header{position:sticky;top:0;background:var(--bg);z-index:4;border-bottom:1px solid var(--line);--h:76px}
+header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 20px;height:var(--h);max-width:none;padding-inline:max(2.4vw,12px)}
+body[data-v=home] header{margin-bottom:calc(-1px - var(--h))}body[data-v=home].top header{background:none;border-color:transparent;color:#fff}body.top[data-v=home] header :is(.logo,button){color:#fff}body.top[data-v=home] #n{background:#fff;color:#0a0a0a}header :focus-visible{outline-color:currentColor}
+.logo{direction:ltr;min-height:44px;display:flex;align-items:center;color:var(--ink)}.logo svg{height:30px;width:auto;display:block}
+nav{display:flex;gap:4px;margin-inline-start:-11px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;min-height:44px;padding:0 11px;white-space:nowrap;border-bottom:2px solid transparent}
+nav button[aria-current=true]{border-color:currentColor;font-weight:500}
+.tools{display:flex;gap:4px;align-items:center;justify-content:flex-end}
+.tools button{min-height:44px;padding:0 10px}
+#n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:0;background:var(--btn);color:var(--btnt);font-size:13px;margin-inline-start:6px;padding:0 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--btn);color:var(--btnt);border-radius:0;font-weight:600;border:1px solid var(--btn)}
+.btn.o{background:none;color:var(--ink);border-color:var(--ink)}.btn:disabled{opacity:.45;cursor:default}
+.hero{position:relative;background:#0c0c0c;color:#fff;height:min(88vh,800px);min-height:520px;overflow:hidden}
+img{display:block;object-fit:cover}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-position:58% 30%;filter:grayscale(1)}
+.hero .t{position:absolute;inset-inline:max(3vw,16px);bottom:34px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.hero h1{font-size:clamp(44px,6vw,88px);line-height:1.1}
+.hero .t button{min-height:48px;font-weight:600;font-size:18px;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}.hero :focus-visible{outline-color:#fff}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-block:24px;border-bottom:1px solid var(--line)}
+.trust b{display:block;font-weight:600}.trust span{color:var(--soft);font-size:15px}
+section{padding-block:clamp(34px,5vw,60px)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+h2{font-size:clamp(24px,3vw,32px)}
+.link{text-decoration:underline;text-underline-offset:5px;min-height:44px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg)}
+.cats button{position:relative;color:#fff;overflow:hidden;background:#0c0c0c}.cats img{width:100%;height:min(78vh,700px);filter:grayscale(1)}
+.cats b{position:absolute;inset:auto 0 0;padding:90px 22px 20px;text-align:start;font:400 clamp(26px,3vw,42px)/1.2 UnifrakturCook,Blaka,Tahoma,sans-serif;background:linear-gradient(transparent,#000c)}.cats :focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.ban{position:relative;background:#0c0c0c;color:#fff;overflow:hidden}.ban img{width:100%;height:min(80vh,720px);filter:grayscale(1)}.ban.sm img{height:420px;filter:brightness(.5)}
+.ban .t{position:absolute;inset-inline:max(3vw,16px);bottom:34px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.ban h2{font-size:clamp(40px,5.4vw,78px)}.u{min-height:48px;font-weight:600;font-size:18px;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}.ban :focus-visible{outline-color:#fff}
+.mos{display:grid;grid-template:1fr 1fr/2fr 1fr;gap:4px;height:min(86vh,760px)}.mos img{width:100%;height:100%;filter:grayscale(1)}.mos img:first-child{grid-row:1/3}
+.look{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,5vw,72px);align-items:center}.lp img{width:100%;height:min(84vh,740px);object-position:50% 60%}.look h2{font-size:clamp(32px,4vw,52px)}.look .line button{min-height:32px;font-weight:500;text-decoration:underline;text-underline-offset:5px}.lt{display:flex;justify-content:space-between;font-size:20px;padding-top:16px}
+.hp{max-width:760px}.hp h1{font-size:clamp(32px,4vw,46px)}.hp h2{margin-top:34px}details{border-bottom:1px solid var(--line)}summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:500}summary::after{content:"+";margin-inline-start:auto;font-size:22px}[open]>summary::after{content:"−"}details p{padding-bottom:14px}
+.card .pic{display:block;width:100%;background-color:var(--tile);border-radius:0}
+.card img{width:100%;aspect-ratio:4/5}
+.card h3{font-size:16px;font-weight:500}.card h3 button{text-align:start;min-height:28px}
+.card p{font-weight:600}.sw{display:flex;gap:2px;margin-inline-start:-9px}
+.sw button{width:44px;height:44px;display:grid;place-items:center}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid #888}
+.sw [aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.nm{display:flex;justify-content:space-between;gap:4px 14px;align-items:baseline;margin-top:10px}.nm p{white-space:nowrap}
+.shead{text-align:center;margin-bottom:14px}.shead h1{font-size:clamp(32px,4vw,46px)}
+.filters{justify-content:center;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+select,input,textarea{min-height:48px;border:1px solid #8b8b8b;border-radius:0;background:var(--bg);padding:0 12px;width:100%}
+textarea{padding-block:10px;min-height:84px;display:block}
+.filters select{width:auto}#q{max-width:260px}
+.on{justify-content:center;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:44px;margin-bottom:14px;color:var(--soft)}
+.on button{border:1px solid var(--line);border-radius:0;padding:0 14px;min-height:44px;color:var(--ink)}
+.prod{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--bg)}.gal figure{margin:0;position:relative;background:var(--tile)}.gal figure:first-child{grid-column:1/-1}
+.gal svg{display:block;width:100%;aspect-ratio:4/5;padding:9%}.gal figure:first-child svg{aspect-ratio:auto;height:calc(100vh - 76px);min-height:460px;max-height:860px;padding:5%}
+.gal img{width:100%;aspect-ratio:4/5}.gal figure{overflow:hidden}.gal figure:first-child img{aspect-ratio:auto;height:calc(100vh - 76px);min-height:460px;max-height:860px}.zm img{transform:scale(1.9);transform-origin:50% 52%}.gal .wide{grid-column:1/-1}.gal .wide svg{aspect-ratio:auto;height:600px;padding:30px}
+.gal figcaption{position:absolute;bottom:14px;inset-inline-end:14px;background:#fff;color:#0a0a0a;padding:3px 12px;font-size:14px}
+.info{position:sticky;top:76px;width:min(430px,86%);margin-inline:auto;padding-block:clamp(26px,6vh,64px) 40px}
+.tt{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:6px}.tt h1{font-size:32px}.tt p{font-size:19px;font-weight:600;white-space:nowrap}.cn{color:var(--soft)}
+.cl{display:flex;gap:8px;margin-top:16px}.cl button{width:66px;height:82px;background:var(--tile);border:1px solid transparent}.cl img{width:100%;height:100%}.cl [aria-pressed=true]{border-color:var(--ink)}
+.st{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;font-size:14px;margin-top:16px}.st span:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#0a7d2c;margin-inline-end:7px}
+.info h2{font:600 16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;margin:24px 0 4px}.info ul{margin:0;padding-inline-start:20px}.ds{margin-top:22px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sizes button{min-height:50px;border:1px solid transparent;background:var(--tile);color:#0a0a0a}
+.sizes [aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--ink);font-weight:600}
+.sizes button:disabled{color:#6b6b6b;cursor:default;background:linear-gradient(to top right,transparent calc(50% - .6px),#8d8d8d 50%,transparent calc(50% + .6px)),var(--tile)}
+.fit{background:var(--card);border-radius:0;padding:14px 16px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fit output{display:block;margin-top:10px;font-weight:500}
+.msg{color:var(--bad);min-height:26px;font-size:15px;margin-top:4px}
+.info .btn{width:100%}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:start;font-weight:400}th{color:var(--soft);font-size:14px}tr.me td{font-weight:600;background:var(--card)}
+.line{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding-block:14px;border-bottom:1px solid var(--line);align-items:center}
+.line img{width:84px;height:104px}.line small{color:var(--soft);font-size:14px;display:block}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:0;margin-top:6px}.qty button{width:44px;height:44px;font-size:20px}.qty b{min-width:22px;text-align:center}
+.sum{background:var(--card);border-radius:0;padding:20px}.sum div{display:flex;justify-content:space-between;padding:5px 0}.sum .t{font-size:20px;font-weight:600;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}.sum .btn{width:100%;margin-top:14px}
+.co{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
+label{display:block;font-weight:500;margin-top:14px}label small{font-weight:400;color:var(--soft)}
+.pay{display:flex;gap:12px;align-items:center;border:1px solid #8b8b8b;border-radius:0;padding:12px 14px;margin-top:8px;font-weight:400}.pay input{width:20px;min-height:20px;accent-color:var(--ink)}
+.empty{padding:50px 0;text-align:center}.empty p{margin-bottom:18px}
+footer{border-top:1px solid var(--line)}footer b{display:block;margin-bottom:4px}footer .w{display:flex;flex-wrap:wrap;gap:18px 60px;padding-block:38px;justify-content:space-between}
+footer .logo{margin-bottom:10px}footer .logo svg{height:44px}footer p{max-width:46ch}footer div>button{display:block;min-height:44px}
+#toast{position:fixed;inset-inline:16px;bottom:16px;max-width:420px;margin:auto;background:var(--btn);color:var(--btnt);border-radius:0;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;z-index:9}#toast button{min-height:44px;text-decoration:underline}
+@media(max-width:900px){.trust{grid-template-columns:1fr 1fr}.co{grid-template-columns:minmax(0,1fr)}
+header{--h:108px}header .w{grid-template:58px 50px/1fr auto 1fr;gap:0 8px}.tools{display:contents}#lang{order:-1;justify-self:start}.tools button{min-height:44px;padding:0 4px}[data-go=bag]{justify-self:end}nav{order:5;grid-column:1/-1;margin:0 -8px;justify-content:space-between}nav button{padding:0 8px;font-size:15px}.logo svg{height:27px}
+.grid{grid-template-columns:1fr 1fr;gap:26px 10px}.g4{grid-template-columns:1fr 1fr}.cats{grid-template-columns:1fr}.cats img{height:62vw}.look{grid-template-columns:minmax(0,1fr)}.lp img{height:110vw}.mos{grid-template:1.5fr 1fr/1fr 1fr;height:130vw}.mos img:first-child{grid-row:1;grid-column:1/3}.ban img{height:74vh}
+.prod{grid-template-columns:minmax(0,1fr)}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal figure{flex:0 0 88%;scroll-snap-align:start}.gal img,.gal figure:first-child img,.gal svg,.gal .wide svg{aspect-ratio:auto;height:min(54vh,470px);min-height:0}.gal svg,.gal .wide svg{padding:6%}.info{position:static;width:auto;margin:0;padding:18px max(4vw,16px) 30px}
+.buy{position:fixed;inset:auto 0 0;background:var(--bg);padding:6px 16px 12px;z-index:3;border-top:1px solid var(--line)}.buy .msg:empty{display:none}#toast{bottom:96px}body:has(.buy) footer{padding-bottom:90px}}
+@media(max-width:620px){.hero{height:min(82vh,680px)}.nm{flex-direction:column;align-items:flex-start}.filters>*{flex:1 1 44%}#q{max-width:none;flex-basis:100%}}
+</style>
+</head>
+<body>
+<div id="note"></div>
+<header><div class="w"><nav id="nav"></nav><button class="logo" data-go="home" aria-label="Aura" id="lg"></button><div class="tools"><button id="lang"></button><button data-go="bag"><span id="bagt"></span><span id="n">0</span></button></div></div></header>
+<main id="m" tabindex="-1" style="outline:0"></main>
+<footer><div class="w" id="foot"></div></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+/* ===== الحاجات اللي بتتغير: المنتجات والأسعار والشحن ===== */
+const C={black:['أسود','Black','#1b1b1d'],coal:['فحمي','Charcoal','#4a4b4e'],grey:['رمادي','Grey','#a9abad'],bone:['أبيض','White','#f1efe9'],olive:['زيتي','Olive','#555a3e'],brown:['بني غامق','Dark brown','#4a3a2c']};
+const PR=[ // id, نوع, اسم, name, سعر, ألوان, مقاسات خلصانة, وصف, description, شكل القياسات
+['hoodie','warm','هودي سادة','Plain hoodie',1150,['black','coal','grey'],[],'هودي سادة بجيب كبير من قدام، وواسع من الكتف.','Plain hoodie with a front pocket and wide shoulders.','hoodie'],
+['leather','warm','جاكيت جلد','Leather jacket',2900,['black'],['S'],'سوستة مايلة وياقة عريضة.','Slanted zip and a wide collar.','jacket'],
+['cargo','bottoms','كارجو','Cargo trousers',980,['black','olive','brown'],[],'جيوب كبيرة على الجنب، وواسع في الحركة.','Large side pockets and room to move.','pants'],
+['tee','tops','تيشيرت سادة','Plain T-shirt',550,['black','bone'],['XXL'],'سادة خالص، يتلبس مع أي حاجة.','Completely plain, goes with anything.','tee'],
+['over','warm','جاكيت قميص','Shirt jacket',1450,['coal'],[],'واسع بياقة، يتلبس مفتوح فوق تيشيرت.','Loose with a collar, worn open over a tee.','shirt'],
+['stitch','tops','تيشيرت بخياطة باينة','Contrast stitch T-shirt',620,['black'],[],'خياطة فاتحة على أسود، وكتف نازل.','Light stitching on black, dropped shoulder.','tee'],
+['zip','warm','سويت شيرت بنص سوستة','Half-zip sweatshirt',1090,['bone'],['XL'],'ياقة عالية وسوستة لحد الصدر.','High collar, zip to the chest.','sweat'],
+['jog','bottoms','بنطلون مريح','Relaxed trousers',850,['coal','grey'],[],'خفيف وواسع، وواصل لحد الكاحل.','Light and loose, down to the ankle.','jogger'],
+['bomber','warm','جاكيت بومبر','Bomber jacket',1890,['black'],[],'بسوستة وياقة قصيرة.','Zip front and a short collar.','jacket'],
+['sweat','warm','سويت شيرت','Sweatshirt',990,['black'],[],'برقبة مدورة، سادة من قدام.','Round neck, plain front.','sweat'],
+['long','tops','تيشيرت كم طويل','Long-sleeve T-shirt',650,['bone'],['S'],'واسع، لوحده أو تحت جاكيت.','Loose, alone or under a jacket.','long'],
+['shirt','tops','قميص أسود','Black shirt',890,['black'],[],'أسود سادة بزراير.','Plain black with buttons.','shirt']];
+/* عدد الصور لكل لون، والملفات اسمها: قطعة-لون-رقم.jpg */
+const PH={hoodie:{black:2,coal:1,grey:1},leather:{black:1},cargo:{black:2,olive:1,brown:3},tee:{black:1,bone:2},over:{coal:2},stitch:{black:1},zip:{bone:1},jog:{coal:1,grey:1},bomber:{black:1},sweat:{black:1},long:{bone:1},shirt:{black:2}};
+const POS={'shirt-black-2':'39% 50%','sweat-black-1':'46% 50%','hoodie-grey-1':'46% 50%','cargo-olive-1':'50% 60%','cargo-black-1':'50% 70%','cargo-black-2':'50% 70%'};
+const SHIP={fee:60,free:1500};
+const SZ=['S','M','L','XL','XXL'];
+const TOP={S:[54,70],M:[57,72],L:[60,74],XL:[63,76],XXL:[66,78]},BOT={S:[37,100],M:[39,102],L:[42,104],XL:[45,106],XXL:[48,108]};
+const CATS={all:['كل الهدوم','All clothes'],tops:['تيشيرتات وقمصان','T-shirts & shirts'],warm:['هوديز وجواكت','Hoodies & jackets'],bottoms:['بناطيل','Trousers']};
+/* ===== اللوجو ===== */
+const mark=(at='')=>`<svg viewBox="0 0 825 165" fill="currentColor" ${at}><path fill-rule="evenodd" d="M70.7 2L72 1.4L82 1.4L83.4 3L136.8 141L139.7 147L143.1 151L146 153.1L150.8 155L151 159.1L106 158.7L90 159.5L88.6 159L89 154.8L95 154.4L99 153.4L103 151L104.3 148L104.3 146L102.4 138L89.4 103L88 100.2L87 99.9L39 99.9L38 100.5L27.6 128L25.8 137L25.8 143L26.8 147L29 150.1L32 152.3L35 153.4L39 154.4L45 154.8L45.4 159L44 159.5L28 158.7L11 158.7L2 159.4L1.4 159L1.5 155L7 152.3L11.1 149L15.4 143L19.3 135ZM652.6 2L654 1.4L664 1.4L665.4 3L718.7 141L721.7 147L725 151L730 154.2L732.9 155L733 159.1L687 158.7L671 159.4L670.5 158L671 154.8L677 154.4L683 152.5L685.5 150L686.3 146L684.4 138L671.4 103L670 100.2L669 99.9L623 99.9L620 100.3L609.6 128L607.8 137L607.7 143L608.8 147L612 151L617 153.5L627 154.9L627.4 159L626 159.5L610 158.7L590 158.8L584 159.5L583.4 159L583.5 155L589 152.3L593 148.9L596.2 145L600.4 137ZM198.6 3L199 2.1L200 2L238 2.6L263 2L264.3 3L264 6.3L254 7.8L250 9.9L247.8 13L246.7 17L246.7 119L248.6 131L250.8 138L252.7 142L256.5 147L262 151.2L267 153.2L273 154.4L282 154.5L291 153.4L297 151.3L301 149.3L306.9 144L310.2 140L314.3 132L316.2 126L318.4 115L319.5 101L319.5 31L318.4 20L316.1 14L313 10.7L306 7.6L299 6.5L298.4 6L298.4 3L299 2.1L300 2.1L326 2.6L341 2L341.6 3L341.6 6L335 7.8L331 9.7L327.9 13L325.9 18L324.7 28L324.6 101L323.3 119L321.3 129L317.3 139L312 146.9L305 153.3L296 158.4L287 161.2L279 162.4L263 162.3L252 160.4L245 158.3L241 156.4L232 150.2L224.7 142L221.7 137L219.6 132L217.7 125L216.6 118L215.6 101L215.3 17L214.3 13L212 9.7L208 7.6L199 6.4L198.5 6ZM399.2 3L400 2.1L426 2.6L468 2.2L480 2.9L491 4.7L500 7.6L508 11.6L516 18.4L519.5 23L522.4 29L524.1 38L524.1 44L523.2 50L521.4 56L519.5 60L514.4 67L510 71.3L506 74.2L493 80.3L478.6 84L489 85.7L498 88.6L505 92.7L509.3 97L512.5 102L515.4 109L521.6 137L523.6 144L525.7 149L529 152L534 152.6L537.8 151L542 146.7L543 147L545.2 149L541 154.1L534 159.3L529 161.3L524 162.3L512 162.3L505 160.4L499.1 157L494.6 152L491.6 146L489.7 139L483.4 106L480.4 97L477.1 91L474 87.7L470 85.6L464 84.7L448 84.7L447 84.8L446.6 86L446.6 135L447.6 146L448.6 149L452 152.5L458 154.4L463.5 155L463.7 159L463 159.5L446 158.7L417 158.7L400 159.4L399.3 159L399.3 156L400 154.7L409 153.5L413.3 151L415.4 147L416.1 141L416.3 23L415.2 14L413 10.2L409 7.7L400 6.5L399.2 6ZM457 6.8L453 7.7L450.9 9L448.6 12L447.6 15L446.6 27L446.6 79L447 80.2L448 80.3L460 80.3L469 79.3L478 76.2L483 72.4L487.3 67L489.5 62L491.4 54L492 45L491.3 32L489.2 24L485.1 16L482 12.7L479 10.6L472 7.6L466 6.6ZM646 34.9L644.6 36L627.6 80L622.6 93L622.2 95L623 95.5L666 95.4L668.3 95ZM63 35.4L40.1 95L42 95.4L86 95.2L85.4 92L65.3 38L64 35ZM803.8 130L811 130.6L815.9 133L819.3 136L821.3 139L822.3 142L822.3 151L820.4 155L815 160.2L810 162.2L801 162.3L794 159.3L790 154.9L788 149L787.8 144L788.8 140L792 135.1L797 131.5Z"/></svg>`;
+const GOV=[['القاهرة','Cairo'],['الجيزة','Giza'],['الإسكندرية','Alexandria'],['القليوبية','Qalyubia'],['الشرقية','Sharqia'],['الدقهلية','Dakahlia'],['الغربية','Gharbia'],['المنوفية','Monufia'],['البحيرة','Beheira'],['كفر الشيخ','Kafr El Sheikh'],['دمياط','Damietta'],['بورسعيد','Port Said'],['الإسماعيلية','Ismailia'],['السويس','Suez'],['الفيوم','Faiyum'],['بني سويف','Beni Suef'],['المنيا','Minya'],['أسيوط','Asyut'],['سوهاج','Sohag'],['قنا','Qena'],['الأقصر','Luxor'],['أسوان','Aswan'],['البحر الأحمر','Red Sea'],['مطروح','Matrouh'],['الوادي الجديد','New Valley'],['شمال سيناء','North Sinai'],['جنوب سيناء','South Sinai']];
+/* ===== رسم الهدوم المؤقت لحد ما الصور الحقيقية تيجي ===== */
+const body=(sl)=>sl?'M138 72C165 96 235 96 262 72L306 90C334 102 346 124 354 172L382 376L336 386L311 220C313 290 313 350 315 418C250 430 150 430 85 418C87 350 87 290 89 220L64 386L18 376L46 172C54 124 66 102 94 90Z':'M138 72C165 96 235 96 262 72L308 90C336 101 350 122 362 162L380 222L322 240L308 196C310 270 310 350 314 424C250 436 150 436 86 424C90 350 90 270 92 196L78 240L20 222L38 162C50 122 64 101 92 90Z';
+let uid=0;
+const draw=(t,c,v='front',sz)=>{const h=C[c][2],k='g'+(++uid),dark=!['bone','grey'].includes(c),s=dark?'#ffffff':'#000000',o=dark?.2:.22;
+const leg=t==='pants'||t==='jogger',P=t==='pants'?'M118 40L282 40C296 130 306 270 310 440L224 444L203 186L197 186L176 444L90 440C94 270 104 130 118 40Z':t==='jogger'?'M118 40L282 40C298 130 300 270 286 420L232 424L203 190L197 190L168 424L114 420C100 270 102 130 118 40Z':body(t!=='tee');
+const ln=(d,w=1.6,op=o)=>`<path d="${d}" fill="none" stroke="${s}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round"/>`,sh=(d,op=.16)=>`<path d="${d}" fill="#000" fill-opacity="${op}"/>`;
+const back=v==='back';let x='';
+if(t==='pants')x+=ln(back?'M112 250L160 250L156 326L106 326Z':'M106 236L154 236L150 316L102 316ZM106 254L153 254M294 236L246 236L250 316L298 316ZM294 254L247 254',2);
+if(leg){x+=ln('M117 62L283 62',2)+(back?ln('M136 92L176 92L176 128L156 138L136 128ZM224 92L264 92L264 128L244 138L224 128Z'):ln('M122 66C130 100 128 112 112 124M278 66C270 100 272 112 288 124')+ln('M200 62L200 186'))+ln('M160 190C152 270 146 340 140 424M240 190C248 270 254 340 258 424',1.4,o*.6);
+if(t==='jogger')x+=ln('M112 396L170 400M230 400L288 396',2)+(back?'':ln('M192 54C186 78 188 92 184 104M208 54C214 78 212 92 216 104',2.6,.5));}
+else{const rib='M138 72C165 96 235 96 262 72L270 76C242 116 158 116 130 76Z';
+if(back)x+=sh('M138 72C165 84 235 84 262 72C240 90 160 90 138 72Z',.12)+ln('M130 78C170 98 230 98 270 78',2);
+else if(t==='hoodie')x+=`<path d="M128 88C112 30 156 8 200 8C244 8 288 30 272 88C250 128 214 140 200 142C186 140 150 128 128 88Z" fill="${h}"/>`+sh('M152 82C146 42 174 32 200 32C226 32 254 42 248 82C236 110 214 122 200 126C186 122 164 110 152 82Z',.34)+ln('M128 88C150 128 186 140 200 142C214 140 250 128 272 88')+ln('M184 128L180 206M216 128L220 200',3,.5)+ln('M132 296L268 296L294 366L294 388L106 388L106 366Z',1.8);
+else if(t==='shirt'||t==='jacket')x+=sh('M146 74C170 62 230 62 254 74L200 116Z',.3)+`<path d="M142 66L200 118L168 146L126 82ZM258 66L200 118L232 146L274 82Z" fill="${h}" stroke="${s}" stroke-opacity="${o}" stroke-width="1.6"/>`+(t==='shirt'?ln('M192 122L192 428M208 122L208 428',1.2)+[160,212,264,316,368].map(y=>`<circle cx="200" cy="${y}" r="3.6" fill="${s}" fill-opacity=".45"/>`).join('')+ln('M232 180L284 180L284 226L258 238L232 226Z'):ln('M200 118L200 426',4,.42)+ln('M116 318L152 284M284 318L248 284',3,.42));
+else x+=sh('M138 72C170 60 230 60 262 72C235 96 165 96 138 72Z',.32)+sh(rib,.1)+ln('M130 76C158 116 242 116 270 76');
+if(back&&t==='hoodie')x+=`<path d="M124 86C112 30 156 8 200 8C244 8 288 30 276 86C262 150 222 176 200 178C178 176 138 150 124 86Z" fill="${h}"/>`+sh('M124 86C138 150 178 176 200 178C222 176 262 150 276 86C258 136 220 156 200 156C180 156 142 136 124 86Z',.2);
+if(['hoodie','sweat','jacket'].includes(t))x+=ln('M86 394C150 406 250 406 314 394',2)+ln('M22 352L68 362M378 352L332 362',2);
+else x+=ln(t==='tee'?'M88 412C150 424 250 424 312 412M24 210L80 228M376 210L320 228':'M87 406C150 418 250 418 313 406',1.3);
+x+=ln('M94 92C84 130 86 170 90 220M306 92C316 130 314 170 310 220',1.5)+ln('M112 250C126 262 140 268 156 270M288 300C270 312 256 318 240 320M106 350C124 360 136 362 150 360',2,o*.5);}
+const grad=`<defs><linearGradient id="${k}"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset=".3" stop-color="#fff" stop-opacity="${dark?.1:.16}"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>`;
+if(back&&['hoodie','tee','sweat'].includes(t))x+=`<g style="color:${dark?'#efece4':'#141414'}" opacity=".94">${mark(`x="108" y="${t==='hoodie'?212:136}" width="184" height="37"`)}</g>`;
+let m='';if(v==='size'){const q=(leg?BOT:TOP)[sz||'M'],a=(d)=>`<path d="${d}" stroke="#c4152a" stroke-width="2.4" fill="none"/>`,tx=(X,Y,n)=>`<rect x="${X-33}" y="${Y-17}" width="66" height="25" rx="3" fill="#fff"/><text x="${X}" y="${Y+2}" text-anchor="middle" font-size="18" font-weight="600" fill="#a10f20" direction="${L?'ltr':'rtl'}">${n} ${L?'cm':'سم'}</text>`;
+m=leg?a('M118 24L282 24M118 16L118 32M282 16L282 32')+tx(200,24,q[0])+a('M334 40L334 440M326 40L342 40M326 440L342 440')+tx(352,240,q[1]):a('M91 232L309 232M91 224L91 240M309 224L309 240')+tx(200,232,q[0])+a('M262 74L262 424M254 74L270 74M254 424L270 424')+tx(262,344,q[1]);}
+return`<svg viewBox="${v==='zoom'?(leg?'120 30 160 192':'110 50 180 216'):'0 0 400 460'}" aria-hidden="true">${grad}<path d="${P}" fill="${h}" stroke="#000" stroke-opacity=".13" stroke-width="1.4"/><path d="${P}" fill="url(#${k})"/>${x}${m}</svg>`};
+/* ===== الموقع ===== */
+const $=i=>document.getElementById(i),ls=(k,d)=>{try{return JSON.parse(localStorage.getItem('aura-'+k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem('aura-'+k,JSON.stringify(v))}catch(e){}};
+let L=ls('lang',0),bag=ls('bag',[]).filter(b=>PR.some(p=>p[0]===b.id&&p[5].includes(b.c))&&SZ.includes(b.s)),f={cat:'all',c:'',s:'',q:'',sort:'best'},cur=null,pick={},last='';
+const T=(a,e)=>L?e:a,by=i=>PR.find(p=>p[0]===i),nm=p=>p[2+L],cn=c=>C[c][L],eg=n=>n.toLocaleString('en-US')+' '+T('جنيه','EGP'),btn=(go,t,c='')=>`<button class="${c}" data-go="${go}">${t}</button>`,esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const pic=(n,alt='',c='',lazy=1)=>`<img class="${c}" src="img/${n}.jpg" alt="${alt}"${POS[n]?` style="object-position:${POS[n]}"`:''}${lazy?' loading="lazy"':''}>`;
+const card=p=>{const c=f.c&&p[5].includes(f.c)?f.c:pick[p[0]]||p[5][0];return`<article class="card" data-id="${p[0]}"><button class="pic" data-go="p-${p[0]}" aria-label="${nm(p)}">${pic(p[0]+'-'+c+'-1')}</button><div class="nm"><h3>${btn('p-'+p[0],nm(p))}</h3><p>${eg(p[4])}</p></div><div class="sw">${p[5].map(x=>`<button data-c="${x}" aria-label="${cn(x)}" aria-pressed="${x===c}"><i style="background:${C[x][2]}"></i></button>`).join('')}</div></article>`};
+const tot=()=>{const s=bag.reduce((a,b)=>a+by(b.id)[4]*b.n,0),d=!s||s>=SHIP.free?0:SHIP.fee;return{s,d,t:s+d}};
+const sum=b=>{const t=tot();return`<div class="sum"><div><span>${T('الهدوم','Items')}</span><span>${eg(t.s)}</span></div><div><span>${T('التوصيل','Delivery')}</span><span>${t.d?eg(t.d):T('ببلاش','Free')}</span></div><div class="t"><span>${T('هتدفع','You pay')}</span><span>${eg(t.t)}</span></div>${t.d?`<p>${T(`زوّد ${eg(SHIP.free-t.s)} والتوصيل يبقى ببلاش.`,`Add ${eg(SHIP.free-t.s)} more for free delivery.`)}</p>`:''}${b}</div>`};
+const list=()=>{let r=PR.filter(p=>(f.cat==='all'||p[1]===f.cat)&&(!f.c||p[5].includes(f.c))&&(!f.s||!p[6].includes(f.s))&&(!f.q||(p[2]+' '+p[3]+' '+CATS[p[1]].join(' ')).toLowerCase().includes(f.q.toLowerCase())));
+if(f.q)r.sort((a,b)=>(b[2]+b[3]).toLowerCase().includes(f.q.toLowerCase())-(a[2]+a[3]).toLowerCase().includes(f.q.toLowerCase()));
+if(f.sort==='low')r.sort((a,b)=>a[4]-b[4]);if(f.sort==='high')r.sort((a,b)=>b[4]-a[4]);
+$('on').innerHTML=`<span aria-live="polite">${T(r.length+' قطعة',r.length+' items')}</span>`+[['c',f.c&&cn(f.c)],['s',f.s&&T('مقاس ','Size ')+f.s],['q',f.q&&esc(f.q)]].filter(x=>x[1]).map(x=>`<button data-x="${x[0]}" aria-label="${T('شيل','Remove')} ${x[1]}">${x[1]} ×</button>`).join('');
+$('res').innerHTML=r.length?r.map(card).join(''):'';$('none').hidden=!!r.length};
+const HERO=()=>`<div class="hero">${pic('hero','','',0)}<div class="t"><h1>${T('البس تقيل','Wear it heavy')}</h1>${btn('shop',T('شوف الهدوم','Shop all'))}</div></div>`;
+const row=a=>`<div class="grid g4">${a.map(i=>card(by(i))).join('')}</div>`;
+const trust=()=>`<div class="w trust">${[[T('ادفع لما يوصلك','Pay on delivery'),T('أو بالكارت','Or by card')],[T('توصيل '+eg(SHIP.fee),'Delivery '+eg(SHIP.fee)),T('ببلاش من '+eg(SHIP.free),'Free from '+eg(SHIP.free))],[T('بدّل خلال 14 يوم','14-day exchange'),T('لو المقاس مش مظبوط','If the size is wrong')],[T('من غير حساب','No account needed'),T('اسمك ورقمك وعنوانك وبس','Just name, phone and address')]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+const LOOK=[['tee','bone'],['cargo','black']];
+const V={
+home:()=>`${HERO()}
+<section class="w"><div class="head"><h2>${T('نازل جديد','Just in')}</h2>${btn('shop',T('شوف الكل','View all'),'link')}</div>${row(['hoodie','leather','cargo','tee'])}</section>
+<div class="cats">${[['tops','shirt-black-1'],['warm','bomber-black-1'],['bottoms','cargo-olive-1']].map(([k,n])=>`<button data-cat="${k}">${pic(n)}<b>${CATS[k][L]}</b></button>`).join('')}</div>
+<section class="w look"><div class="lp">${pic('cargo-black-1',T('راجل لابس تيشيرت أبيض وكارجو أسود','Man in a white tee and black cargo trousers'))}</div><div><h2>${T('الطقم كامل','The full outfit')}</h2><p class="cn">${T('تيشيرت أبيض على كارجو أسود.','White tee with black cargo.')}</p>${LOOK.map(([i,c])=>`<div class="line">${pic(i+'-'+c+'-1')}<div><button data-l="${i},${c}">${nm(by(i))}</button><small>${cn(c)}</small></div><b>${eg(by(i)[4])}</b></div>`).join('')}<p class="lt"><span>${T('الاتنين مع بعض','Both together')}</span><b>${eg(LOOK.reduce((a,[i])=>a+by(i)[4],0))}</b></p></div></section>
+<div class="ban">${pic('ed-graf')}<div class="t"><h2>${T('كله أسود','All black')}</h2><button class="u" id="blk">${T('شوف القطع السودا','Shop black pieces')}</button></div></div>
+<section class="w"><div class="head"><h2>${T('فوق التيشيرت','Layers')}</h2><button class="link" data-cat="warm">${T('هوديز وجواكت','Hoodies & jackets')}</button></div>${row(['over','bomber','zip','sweat'])}</section>
+<div class="mos">${pic('ed-wall')}${pic('hoodie-grey-1')}${pic('ed-shadow')}</div>
+<section class="w"><div class="head"><h2>${T('خفيف وسادة','Light and plain')}</h2><button class="link" data-cat="tops">${T('تيشيرتات وقمصان','T-shirts & shirts')}</button></div>${row(['stitch','long','shirt','jog'])}</section>
+<div class="ban sm">${pic('ed-rack')}<div class="t"><h2>${T('مش عارف مقاسك؟','Unsure of your size?')}</h2><p>${T('كل المقاسات بالسنتي في صفحة واحدة.','Every size in centimetres on one page.')}</p>${btn('help',T('شوف جدول المقاسات','See the size table'),'u')}</div></div>
+${trust()}`,
+help:()=>`<section class="w hp"><h1>${T('المقاسات والتوصيل','Sizes and delivery')}</h1><p class="cn">${T('قيس قطعة عندك مفرودة على الترابيزة، وقارنها بالجدول.','Lay a piece you own flat, measure it and compare.')}</p>${[[T('تيشيرتات وهوديز وجواكت','Tops and jackets'),TOP,T('عرض الصدر','Chest width')],[T('بناطيل','Trousers'),BOT,T('عرض الوسط','Waist width')]].map(t=>`<h2>${t[0]}</h2><table><tr><th>${T('المقاس','Size')}</th><th>${t[2]}</th><th>${T('الطول','Length')}</th></tr>${SZ.map(z=>`<tr><td>${z}</td><td>${t[1][z][0]} ${T('سم','cm')}</td><td>${t[1][z][1]} ${T('سم','cm')}</td></tr>`).join('')}</table>`).join('')}<h2>${T('أسئلة سريعة','Quick questions')}</h2>${[[T('التوصيل بكام؟','How much is delivery?'),T(`${eg(SHIP.fee)}، وببلاش لو الطلب من ${eg(SHIP.free)} أو أكتر.`,`${eg(SHIP.fee)}, free on orders from ${eg(SHIP.free)}.`)],[T('أدفع إزاي؟','How do I pay?'),T('كاش لما الطلب يوصلك، أو بالكارت.','Cash on delivery or by card.')],[T('المقاس طلع غلط، أعمل إيه؟','What if the size is wrong?'),T('بدّله خلال 14 يوم.','Exchange it within 14 days.')],[T('لازم أعمل حساب؟','Do I need an account?'),T('لأ. اسمك ورقمك وعنوانك بس.','No. Just your name, phone and address.')]].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</section>`,
+shop:()=>`<section class="w"><div class="shead"><h1>${CATS[f.cat][L]}</h1><button class="link" id="ft" aria-expanded="${!!f.o}">${T('فلتر وبحث','Filter and search')} ${f.o?'−':'+'}</button></div><div class="filters" ${f.o?'':'hidden'}><input id="q" type="search" value="${esc(f.q)}" placeholder="${T('دوّر على قطعة','Search')}" aria-label="${T('بحث','Search')}"><select id="fc" aria-label="${T('اللون','Colour')}"><option value="">${T('كل الألوان','All colours')}</option>${Object.keys(C).map(c=>`<option value="${c}"${f.c===c?' selected':''}>${cn(c)}</option>`).join('')}</select><select id="fs" aria-label="${T('المقاس','Size')}"><option value="">${T('كل المقاسات','All sizes')}</option>${SZ.map(s=>`<option${f.s===s?' selected':''}>${s}</option>`).join('')}</select><select id="so" aria-label="${T('الترتيب','Sort')}">${[['best',T('ترتيبنا','Our order')],['low',T('الأرخص الأول','Price: low to high')],['high',T('الأغلى الأول','Price: high to low')]].map(o=>`<option value="${o[0]}"${f.sort===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div><div class="on" id="on"></div><div class="grid" id="res"></div><div class="empty" id="none" hidden><p>${T('مفيش قطعة بالاختيارات دي.','Nothing matches these choices.')}</p><button class="btn o" id="reset">${T('امسح الاختيارات','Clear choices')}</button></div></section>`,
+prod:p=>{const c=cur.c,leg=p[1]==='bottoms',M=leg?BOT:TOP;return`<div class="prod"><div class="gal" id="gal" tabindex="0" role="group" aria-label="${T('صور القطعة','Item pictures')}">${[...Array(PH[p[0]][c]).keys()].map(i=>`<figure>${pic(`${p[0]}-${c}-${i+1}`,nm(p)+' '+cn(c),'',0)}</figure>`).join('')}<figure class="zm">${pic(p[0]+'-'+c+'-1')}<figcaption>${T('عن قرب','Close-up')}</figcaption></figure><figure${PH[p[0]][c]%2?'':' class="wide"'}>${draw(p[9],c,'size',cur.s)}<figcaption>${T('قياسات مقاس ','Size ')+(cur.s||'M')}</figcaption></figure></div>
+<div class="info">${btn('shop',T('رجوع للهدوم','Back to clothes'),'link')}<div class="tt"><h1>${nm(p)}</h1><p>${eg(p[4])}</p></div><p class="cn">${cn(c)}</p><div class="cl">${p[5].map(x=>`<button data-c="${x}" aria-label="${cn(x)}" aria-pressed="${x===c}">${pic(p[0]+'-'+x+'-1')}</button>`).join('')}</div>
+<div class="row"><span>${T('المقاس','Size')}: <b>${cur.s||T('اختار','Choose')}</b></span><button class="link" id="help" aria-expanded="${!!cur.help}">${T('أعرف مقاسي إزاي؟','Find my size')}</button></div><div class="sizes">${SZ.map(s=>`<button data-s="${s}" aria-pressed="${cur.s===s}"${p[6].includes(s)?` disabled aria-label="${s} ${T('خلصان','sold out')}"`:''}>${s}</button>`).join('')}</div>
+<div class="fit" ${cur.help?'':'hidden'}><div class="two"><label style="margin:0">${T('طولك (سم)','Height (cm)')}<input id="hh" inputmode="numeric" value="${cur.hh||''}"></label><label style="margin:0">${T('وزنك (كجم)','Weight (kg)')}<input id="ww" inputmode="numeric" value="${cur.ww||''}"></label></div><output id="fo"></output><table><tr><th>${T('المقاس','Size')}</th><th>${leg?T('عرض الوسط','Waist width'):T('عرض الصدر','Chest width')}</th><th>${T('الطول','Length')}</th></tr>${SZ.map(s=>`<tr class="${cur.s===s?'me':''}"><td>${s}</td><td>${M[s][0]} ${T('سم','cm')}</td><td>${M[s][1]} ${T('سم','cm')}</td></tr>`).join('')}</table></div>
+<div class="st"><span>${T('موجود','In stock')}</span><span>${T(`توصيل ${eg(SHIP.fee)}، وببلاش من ${eg(SHIP.free)}`,`Delivery ${eg(SHIP.fee)}, free from ${eg(SHIP.free)}`)}</span></div>
+<div class="buy"><p class="msg" id="err" role="alert"></p><button class="btn" id="add">${T('ضيف للعربة','Add to bag')}</button></div>
+<p class="ds">${p[7+L]}</p><h2>${T('الدفع والاستبدال','Payment and exchange')}</h2><ul><li>${T('ادفع لما يوصلك أو بالكارت.','Pay on delivery or by card.')}</li><li>${T('بدّل خلال 14 يوم لو المقاس مش مظبوط.','Exchange within 14 days if the size is wrong.')}</li></ul></div></div>
+<section class="w"><div class="head"><h2>${T('يمشي معاه','Goes well with it')}</h2></div><div class="grid g4">${PR.filter(x=>x[1]!==p[1]).slice(0,4).map(card).join('')}</div></section>`},
+bag:()=>`<section class="w"><h1 style="font-size:32px;margin-bottom:14px">${T('عربتك','Your bag')}</h1>${bag.length?`<div class="co"><div>${bag.map((b,i)=>{const p=by(b.id);return`<div class="line">${pic(p[0]+'-'+b.c+'-1')}<div>${btn('p-'+p[0],nm(p))}<small>${cn(b.c)}، ${b.s}</small><span class="qty"><button data-q="${i},-1" aria-label="${T('قلل','Less')}">−</button><b>${b.n}</b><button data-q="${i},1" aria-label="${T('زوّد','More')}">+</button></span></div><b>${eg(p[4]*b.n)}</b></div>`}).join('')}</div>${sum(btn('checkout',T('كمّل الطلب','Checkout'),'btn'))}</div>`:`<div class="empty"><p>${T('العربة فاضية.','Your bag is empty.')}</p>${btn('shop',T('شوف الهدوم','Shop all'),'btn')}</div>`}</section>`,
+checkout:()=>bag.length?`<section class="w"><h1 style="font-size:32px">${T('كمّل الطلب','Checkout')}</h1><p>${T('من غير ما تعمل حساب.','No account needed.')}</p><form class="co" id="form" novalidate><div><label>${T('الاسم','Full name')}<input id="name" autocomplete="name" required></label><label>${T('الموبايل','Mobile')} <small>${T('المندوب هيكلمك عليه','The courier will call this')}</small><input id="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></label><label>${T('المحافظة','Governorate')}<select id="gov" required><option value="">${T('اختار','Choose')}</option>${GOV.map(g=>`<option value="${g[1]}">${g[L]}</option>`).join('')}</select></label><label>${T('العنوان','Address')} <small>${T('الشارع، العمارة، الدور، وعلامة مميزة','Street, building, floor, landmark')}</small><textarea id="addr" autocomplete="street-address" required></textarea></label><h2 style="font-size:20px;margin-top:24px">${T('الدفع','Payment')}</h2><label class="pay"><input type="radio" name="pay" id="cod" checked>${T('كاش لما يوصلك','Cash on delivery')}</label><label class="pay"><input type="radio" name="pay" id="cardp">${T('بالكارت','By card')}</label><p class="msg" id="ferr" role="alert"></p></div>${sum(`<button class="btn">${T('أكّد الطلب','Place order')}</button>`)}</form></section>`:V.bag(),
+done:()=>`<section class="w empty"><h1>${T('الطلب خلص','All done')}</h1><p style="margin-top:10px">${T('دي نسخة تجريبية، فمفيش طلب اتبعت بجد.','This is a draft shop, so no real order was sent.')}</p>${btn('home',T('ارجع للرئيسية','Back to home'),'btn')}</section>`};
+const chrome=()=>{document.documentElement.lang=L?'en':'ar';document.documentElement.dir=L?'ltr':'rtl';document.body.dataset.v=last;$('lg').innerHTML=mark();
+$('note').textContent=T(`التوصيل ببلاش من ${eg(SHIP.free)}، والدفع لما يوصلك`,`Free delivery from ${eg(SHIP.free)}. Pay when it arrives.`);
+$('nav').innerHTML=Object.entries(CATS).map(([k,v])=>`<button data-cat="${k}" aria-current="${last==='shop'&&f.cat===k||last==='prod'&&cur&&by(cur.id)[1]===k}">${v[L]}</button>`).join('');
+$('lang').textContent=L?'عربي':'English';$('bagt').textContent=T('العربة','Bag');$('n').textContent=bag.reduce((a,b)=>a+b.n,0);
+$('foot').innerHTML=`<div><span class="logo">${mark()}</span><p>${T('نسخة تجريبية. الصور من Unsplash مؤقتًا ومش هدوم Aura، والأسعار والقياسات والسياسات أمثلة.','Draft. Photos are from Unsplash for now and are not Aura clothes. Prices, measurements and policies are examples.')}</p></div><div><b>${T('الهدوم','Shop')}</b>${Object.entries(CATS).map(([k,v])=>`<button data-cat="${k}">${v[L]}</button>`).join('')}</div><div><b>${T('مساعدة','Help')}</b>${btn('help',T('المقاسات والتوصيل','Sizes and delivery'))}${btn('bag',T('العربة','Bag'))}</div>`};
+const fit=()=>{const h=+cur.hh,w=+cur.ww,o=$('fo');if(!o)return;if(!(h>=140&&h<=210&&w>=40&&w<=160)){o.textContent=T('اكتبهم وهقولك المقاس الأقرب، بالتقريب.','Enter both for a rough size.');return}
+let i=w<62?0:w<74?1:w<86?2:w<98?3:4;if(h>=185&&i<4)i++;const s=SZ[i],out=by(cur.id)[6].includes(s);o.innerHTML=T(`الأقرب ليك: ${s}`,`Closest size: ${s}`)+(out?T('، بس خلصان دلوقتي.',', but it is sold out.'):` <button class="link" type="button" data-s="${s}">${T('اختاره','Choose it')}</button>`)};
+const D='aura-form',F=['name','phone','gov','addr'];
+const render=(top)=>{const h=location.hash.slice(1)||'home',p=h.startsWith('p-')&&by(h.slice(2));
+if(p){if(!cur||cur.id!==p[0]||!p[5].includes(cur.c))cur={id:p[0],c:pick[p[0]]||p[5][0],s:'',hh:cur?.hh,ww:cur?.ww};last='prod';$('m').innerHTML=V.prod(p);fit()}
+else{last=V[h]&&h!=='prod'?h:'home';$('m').innerHTML=V[last]();if(last==='shop')list();
+if($('form'))try{const d=JSON.parse(sessionStorage.getItem(D))||{};F.forEach(i=>{if(d[i])$(i).value=d[i]})}catch(e){}}
+chrome();bar();if(top){scrollTo(0,0);$('m').focus({preventScroll:true})}};
+const keep=q=>{const x=$('gal').scrollLeft;render();$('gal').scrollLeft=x;document.querySelector(q).focus({preventScroll:true})};
+const bar=()=>document.body.classList.toggle('top',scrollY<(document.querySelector('.hero')?.offsetHeight||0)-300);addEventListener('scroll',bar,{passive:true});
+const go=h=>{if(location.hash.slice(1)===h)render(1);else location.hash=h};
+let tm;const toast=t=>{$('toast').innerHTML=`<span>${t}</span>${btn('bag',T('افتح العربة','Open bag'))}`;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,5000)};
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,cd=b.closest('.card');
+if(d.go){$('toast').hidden=true;go(d.go)}
+else if(d.cat){f={...f,cat:d.cat,c:'',s:'',q:''};go('shop')}
+else if(d.l){const[i,c]=d.l.split(',');pick[i]=c;if(cur)cur=null;go('p-'+i)}
+else if(b.id==='blk'){f={...f,cat:'all',c:'black',s:'',q:''};go('shop')}
+else if(b.id==='ft'){f.o=!f.o;render();$('ft').focus({preventScroll:true})}
+else if(b.id==='lang'){L=L?0:1;sv('lang',L);render()}
+else if(d.c&&cd){pick[cd.dataset.id]=d.c;if(f.c)f.c='';if(last==='shop'){$('fc').value='';list()}else cd.outerHTML=card(by(cd.dataset.id))}
+else if(d.c){cur.c=pick[cur.id]=d.c;keep(`.cl [data-c=${d.c}]`)}
+else if(d.s){cur.s=d.s;keep(`.sizes [data-s=${d.s}]`)}
+else if(b.id==='help'){cur.help=!cur.help;keep('#help')}
+else if(b.id==='add'){if(!cur.s){$('err').textContent=T('اختار المقاس الأول.','Choose a size first.');return}
+const x=bag.find(i=>i.id===cur.id&&i.c===cur.c&&i.s===cur.s);x?x.n++:bag.push({id:cur.id,c:cur.c,s:cur.s,n:1});sv('bag',bag);chrome();toast(T('اتضافت للعربة','Added to your bag'))}
+else if(d.q){const[i,n]=d.q.split(',').map(Number);bag[i].n+=n;if(bag[i].n<1)bag.splice(i,1);sv('bag',bag);render()}
+else if(d.x){f[d.x]='';render()}
+else if(b.id==='reset'){f={...f,c:'',s:'',q:''};render()}};
+document.oninput=e=>{const i=e.target.id,v=e.target.value;if(i==='q'){f.q=v.trim();list()}
+if(i==='hh'||i==='ww'){cur[i]=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(cur[i]!==v)e.target.value=cur[i];fit()}
+if(F.includes(i))try{sessionStorage.setItem(D,JSON.stringify(Object.fromEntries(F.map(k=>[k,$(k).value]))))}catch(x){}};
+document.onchange=e=>{const k={fc:'c',fs:'s',so:'sort'}[e.target.id];if(k){f[k]=e.target.value;list()}};
+document.onsubmit=e=>{e.preventDefault();const ph=$('phone').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^20/,'0').replace(/^00/,'0');
+const bad=!$('name').value.trim()?['name',T('اكتب اسمك.','Enter your name.')]:!/^01[0125]\d{8}$/.test(ph)?['phone',T('رقم الموبايل لازم يبقى 11 رقم ويبدأ بـ 01.','The mobile number needs 11 digits and starts with 01.')]:!$('gov').value?['gov',T('اختار المحافظة.','Choose your governorate.')]:$('addr').value.trim().length<8?['addr',T('اكتب العنوان بالتفصيل.','Enter your full address.')]:0;
+if(bad){$('ferr').textContent=bad[1];$(bad[0]).focus();return}
+bag=[];sv('bag',bag);try{sessionStorage.removeItem(D)}catch(x){}go('done')};
+addEventListener('hashchange',()=>render(1));render();
+}
+</script>
+</body>
+</html>
